@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 630" width="760" height="630" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5">
+  <rect width="760" height="630" fill="#FFFFFF"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8F98"/></marker></defs>
+  <text x="24" y="34" font-size="15" font-weight="600" fill="#1F2328">Each member has their own actions; the system sends and closes the statement</text>
+  <rect x="150" y="56" width="460" height="476" rx="8" fill="none" stroke="#8A8F98" stroke-width="1.25"/>
+  <text x="166" y="80" font-size="13" font-weight="600" fill="#1F2328">Quote-part system</text>
+  <g fill="none" stroke="#8A8F98" stroke-width="1">
+    <path d="M90 290L170 152"/><path d="M90 290L185 248"/><path d="M90 290L185 296"/><path d="M90 290L185 344"/><path d="M90 290L185 392"/>
+    <path d="M670 290L590 152"/><path d="M670 290L575 248"/><path d="M670 290L575 296"/><path d="M670 290L575 344"/><path d="M380 516V558"/>
+  </g>
+  <g fill="none" stroke="#8A8F98" stroke-width="1.25" stroke-dasharray="4 3">
+    <path d="M365 296H380V404H392" marker-end="url(#arrow)"/><path d="M485 363V382" marker-end="url(#arrow)"/>
+  </g>
+  <text x="380" y="284" text-anchor="middle" font-size="11" fill="#57606A">«include»</text>
+  <text x="494" y="377" font-size="11" fill="#57606A">«include»</text>
+  <g fill="none" stroke="#8A8F98" stroke-width="1.5">
+    <circle cx="70" cy="262" r="10"/><path d="M70 272V304M54 284H86M70 304L58 326M70 304L82 326"/>
+    <circle cx="690" cy="262" r="10"/><path d="M690 272V304M674 284H706M690 304L678 326M690 304L702 326"/>
+  </g>
+  <text x="70" y="346" text-anchor="middle" font-weight="600" fill="#1F2328">Member who</text>
+  <text x="70" y="362" text-anchor="middle" font-weight="600" fill="#1F2328">pays upfront</text>
+  <text x="690" y="346" text-anchor="middle" font-weight="600" fill="#1F2328">Other member</text>
+  <rect x="170" y="92" width="420" height="116" rx="8" fill="#F3F4F6" stroke="#8A8F98" stroke-width="1"/>
+  <text x="186" y="112" font-size="11.5" fill="#57606A">Both members</text>
+  <g fill="#FFFFFF" stroke="#8A8F98" stroke-width="1.25">
+    <ellipse cx="275" cy="140" rx="92" ry="17"/><ellipse cx="485" cy="140" rx="92" ry="17"/>
+    <ellipse cx="275" cy="182" rx="92" ry="17"/><ellipse cx="485" cy="182" rx="92" ry="17"/>
+    <ellipse cx="275" cy="248" rx="90" ry="19"/><ellipse cx="275" cy="296" rx="90" ry="19"/>
+    <ellipse cx="275" cy="344" rx="90" ry="19"/><ellipse cx="275" cy="392" rx="90" ry="19"/>
+    <ellipse cx="485" cy="248" rx="90" ry="19"/><ellipse cx="485" cy="296" rx="90" ry="19"/>
+    <ellipse cx="485" cy="344" rx="90" ry="19"/>
+  </g>
+  <ellipse cx="485" cy="404" rx="90" ry="19" fill="#E3EDFB" stroke="#2F6FDE" stroke-width="2"/>
+  <g text-anchor="middle" fill="#1F2328">
+    <text x="275" y="144">Log in</text><text x="485" y="144">View the balance</text>
+    <text x="275" y="186">Export statement as PDF</text><text x="485" y="186">View the audit log</text>
+    <text x="275" y="252">Set the split</text>
+    <text x="275" y="300" font-weight="600">Add an expense</text>
+    <text x="275" y="348">Correct or delete</text>
+    <text x="275" y="396">Confirm a transfer</text>
+    <text x="485" y="252">View the statement</text>
+    <text x="485" y="300" font-weight="600">Dispute a line</text>
+    <text x="485" y="348">Declare a transfer</text>
+    <text x="485" y="408">Attach a document</text>
+  </g>
+  <rect x="170" y="440" width="420" height="76" rx="8" fill="#F3F4F6" stroke="#8A8F98" stroke-width="1"/>
+  <text x="186" y="460" font-size="11.5" fill="#57606A">Automatic, every quarter</text>
+  <g fill="#FFFFFF" stroke="#8A8F98" stroke-width="1.25"><ellipse cx="290" cy="488" rx="112" ry="17"/><ellipse cx="494" cy="488" rx="84" ry="17"/></g>
+  <text x="290" y="492" text-anchor="middle" fill="#1F2328">Send the quarterly statement</text>
+  <text x="494" y="492" text-anchor="middle" fill="#1F2328">Close after 15 days</text>
+  <circle cx="380" cy="572" r="14" fill="#FFFFFF" stroke="#8A8F98" stroke-width="1.5"/>
+  <path d="M380 572V563M380 572L387 576" fill="none" stroke="#8A8F98" stroke-width="1.5"/>
+  <text x="380" y="608" text-anchor="middle" font-weight="600" fill="#1F2328">Scheduler (@Scheduled)</text>
+</svg>
