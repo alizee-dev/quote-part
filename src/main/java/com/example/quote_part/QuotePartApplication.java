@@ -8,6 +8,8 @@ public class QuotePartApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(QuotePartApplication.class, args);
+
 	}
+
 
 }
