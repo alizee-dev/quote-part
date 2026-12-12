@@ -27,7 +27,7 @@ public class SecurityConfig {
                 .formLogin(form -> form.disable()) // supprime la page de connexion par défaut de Spring Security, on ne veut pas d'authentification par formulaire. On aura notre propre endpoint /auth/login pour gérer l'authentification
                 .httpBasic(basic -> basic.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll() // toutes les requêtes vers /auth/** sont autorisées sans authentification (publiques) : on doit pouvoir s'inscrire et se loguer sans être authentifié
+                        .requestMatchers("/auth/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/error").permitAll() // toutes les requêtes vers /auth/** et swagger sont autorisées sans authentification (publiques) : on doit pouvoir s'inscrire et se loguer sans être authentifié
                         .anyRequest().authenticated()  // toutes les autres requêtes nécessitent une authentification
                 );
 
