@@ -21,7 +21,7 @@ public class AuthService {
     public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtUtils jwtUtils) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
-        this.jwtUtils = jwtUtils;
+        this.jwtUtils = jwtUtils; // injecte la dépendance JwtUtils pour générer des tokens JWT lors de la connexion
     }
 
     // Register : vérifier si l'email existe déjà > hasher le mot de passe > créer un nouvel utilisateur > sauvegarder l'utilisateur > renvoyer les infos de l'utilisateur
