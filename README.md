@@ -173,7 +173,7 @@ Enumerations:
 
 ## Tech stack
 
-- Java 21, Spring Boot 3
+- Java 21, Spring Boot 4
 - Spring Web, Spring Data JPA, Validation
 - PostgreSQL
 - Maven
