@@ -80,5 +80,14 @@ public class GlobalExceptionHandler {
         return error;
     }
 
+    @ExceptionHandler(GroupIncompleteException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleGroupIncomplete (PercentageExceededException ex) {
+        Map<String, String> error = new HashMap<>();
+        error.put("error", ex.getMessage());
+        return error;
+    }
+
+
 }
 
