@@ -85,7 +85,8 @@ public class GroupService {
                 members);
     }
 
-    // Vérifie si le groupe existe et si l'utilisateur actuel est membre du groupe. Si le groupe n'existe pas, une exception GroupNotFoundException est levée.
+    // Vérifie si le groupe existe et si l'utilisateur actuel est membre du groupe. Si le groupe n'existe pas,
+    // une exception GroupNotFoundException est levée.
     // public car réutilisée dans ExpenseService
     public ExpenseGroup findGroupForMember(User currentUser, Long groupId) {
         ExpenseGroup group = expenseGroupRepository.findById(groupId)

@@ -1,11 +1,9 @@
 package com.example.quote_part.controller;
 
-import com.example.quote_part.dto.AddMemberRequestDTO;
-import com.example.quote_part.dto.CreateGroupRequestDTO;
-import com.example.quote_part.dto.GroupBalanceResponseDTO;
-import com.example.quote_part.dto.GroupResponseDTO;
+import com.example.quote_part.balance.domain.GroupBalance;
+import com.example.quote_part.balance.port.in.ComputeBalanceUseCase;
+import com.example.quote_part.dto.*;
 import com.example.quote_part.model.User;
-import com.example.quote_part.service.BalanceService;
 import com.example.quote_part.service.GroupService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -15,16 +13,20 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Tag(name = "Groups", description = "Groups, members and balance")
 @RestController
 @RequestMapping("/groups")
 public class GroupController {
     private final GroupService service;
-    private final BalanceService balanceService;
+    private final ComputeBalanceUseCase computeBalanceUseCase;
+//    private final BalanceService balanceService;
 
-    public GroupController(GroupService service, BalanceService balanceService) {
+    public GroupController(GroupService service, ComputeBalanceUseCase computeBalanceUseCase) {
         this.service = service;
-        this.balanceService = balanceService;
+        this.computeBalanceUseCase = computeBalanceUseCase;
+//        this.balanceService = balanceService;
     }
 
     @Operation(summary = "Create a group")
@@ -51,8 +53,23 @@ public class GroupController {
     @Operation(summary = "Compute the group balance: who owes whom")
     @GetMapping("/{groupId}/balance")
     public ResponseEntity<GroupBalanceResponseDTO> getBalance(@AuthenticationPrincipal User currentUser, @PathVariable Long groupId) {
-        GroupBalanceResponseDTO balance = balanceService.getBalance(currentUser, groupId);
-        return ResponseEntity.ok(balance);
+//        GroupBalanceResponseDTO balance = balanceService.getBalance(currentUser, groupId);
+        GroupBalance balance = computeBalanceUseCase.computeBalance(currentUser.getId(), groupId);
+        return ResponseEntity.ok(toResponse(balance));
+    }
+
+    // Domaine (GroupBalance) → web (GroupBalanceResponseDTO)
+    private GroupBalanceResponseDTO toResponse(GroupBalance balance) {
+        List<MemberBalanceResponseDTO> members = balance.members().stream()
+                .map(m -> new MemberBalanceResponseDTO(
+                        m.userId(),
+                        m.name(),
+                        m.percentage(),
+                        m.paid(),
+                        m.share(),
+                        m.balance()))
+                .toList();
+        return new GroupBalanceResponseDTO(balance.groupId(), balance.totalExpenses(), members);
     }
 
 }
