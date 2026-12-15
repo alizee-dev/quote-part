@@ -9,7 +9,7 @@ public class BalanceCalculator {
     private static final BigDecimal HUNDRED = new BigDecimal("100");
 
     public GroupBalance calculate(Long groupId, List<MemberShare> members, List<ExpenseLine> expenses) {
-        // 1. Vérifie que le groupe est au complet, sinon exception
+        // 1. Vérifie que le total des pourcentages = 100 %, sinon exception
         BigDecimal totalPercentage = members.stream()
                 .map(m -> m.percentage())
                 .reduce(BigDecimal.ZERO, (a, b) -> a.add(b));

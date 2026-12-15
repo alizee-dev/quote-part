@@ -19,9 +19,7 @@ public class BalanceJpaAdapter implements LoadBalanceDataPort {
     private final MemberRepository memberRepository;
     private final ExpenseRepository expenseRepository;
 
-    public BalanceJpaAdapter(ExpenseGroupRepository groupRepository,
-                             MemberRepository memberRepository,
-                             ExpenseRepository expenseRepository) {
+    public BalanceJpaAdapter(ExpenseGroupRepository groupRepository, MemberRepository memberRepository, ExpenseRepository expenseRepository) {
         this.groupRepository = groupRepository;
         this.memberRepository = memberRepository;
         this.expenseRepository = expenseRepository;
@@ -38,7 +36,7 @@ public class BalanceJpaAdapter implements LoadBalanceDataPort {
         }
     }
 
-    // Entités Member (JPA) → MemberShare (domaine)
+    // Récupère les Members (entité JPA) → MemberShare (objet de domaine)
     @Override
     public List<MemberShare> loadMembers(Long groupId) {
         return groupRepository.findById(groupId)
@@ -51,7 +49,7 @@ public class BalanceJpaAdapter implements LoadBalanceDataPort {
                 .toList();
     }
 
-    // Entités Expense (JPA) → ExpenseLine (domaine)
+    // Récupère les Expenses (entités JPA) → ExpenseLine (domaine)
     @Override
     public List<ExpenseLine> loadExpenses(Long groupId) {
         return expenseRepository.findByGroupIdOrderByExpenseDateDesc(groupId).stream()

@@ -18,6 +18,7 @@ public class BalanceService implements ComputeBalanceUseCase {
     private final BalanceCalculator calculator = new BalanceCalculator();
 
     public BalanceService(LoadBalanceDataPort loadBalanceDataPort) {
+
         this.loadBalanceDataPort = loadBalanceDataPort;
     }
 
@@ -25,12 +26,12 @@ public class BalanceService implements ComputeBalanceUseCase {
     @Transactional(readOnly = true)
     public GroupBalance computeBalance(Long userId, Long groupId) {
 
-        // Demander à l'extérieur : accès, membres, dépenses
+        // Vérifie les accès, récupère les membres et les dépenses via le port out
         loadBalanceDataPort.checkAccess(userId, groupId);
         List<MemberShare> members = loadBalanceDataPort.loadMembers(groupId);
         List<ExpenseLine> expenses = loadBalanceDataPort.loadExpenses(groupId);
 
-        // Donner tout au domaine, qui calcule
+        // Demande le calcul du solde au domaine
         return calculator.calculate(groupId, members, expenses);
     }
 }
