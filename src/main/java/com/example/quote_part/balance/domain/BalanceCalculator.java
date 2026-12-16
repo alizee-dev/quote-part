@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 
-// Coeur de l'hexagone : calcul du solde
+// Coeur : calcul du solde
 public class BalanceCalculator {
     private static final BigDecimal HUNDRED = new BigDecimal("100");
 
